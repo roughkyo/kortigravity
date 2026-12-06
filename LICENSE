@@ -1,0 +1,57 @@
+MIT License
+
+Copyright (c) 2026 hermits-diner (Original Author — https://github.com/hermits-diner/antigravity-korean)
+Copyright (c) 2026 cordmin (Hantigravity Maintainer — https://github.com/cordmin/Hantigravity)
+Copyright (c) 2026 yangphago (Kortigravity Maintainer — https://github.com/roughkyo/kortigravity)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+===============================================================================
+THIRD-PARTY NOTICES & ATTRIBUTIONS
+===============================================================================
+
+1. antigravity-korean (Original Base Project)
+   - Author: hermits-diner
+   - Repository: https://github.com/hermits-diner/antigravity-korean
+   - License: MIT License
+   - Description: Google Antigravity 데스크톱 앱을 위한 비침습적 원클릭 오픈소스 한글 패치
+
+2. Hantigravity (Upstream Extended Project)
+   - Author: cordmin
+   - Repository: https://github.com/cordmin/Hantigravity
+   - License: MIT License
+   - Description: 동적 ASAR 패치, Pretendard 내장, 모델 사용량 위젯, 확장 번역 사전 기반 한글 패치
+
+3. Pretendard Variable Font
+   - Author: Kil Hyung-jin (orioncactus)
+   - Repository: https://github.com/orioncactus/pretendard
+   - License: SIL Open Font License 1.1 (see patch_files/fonts/OFL.txt)
+
+===============================================================================
+REFERENCES
+===============================================================================
+
+1. hermits-diner/antigravity-korean
+   - https://github.com/hermits-diner/antigravity-korean
+
+2. Antigravity App v2.31.0 한글화 - BESTTECH
+   - https://besttech.tistory.com/entry/Antigravity-App-v2300
+
+3. 구글 안티그래비티 비공식 한글패치 · DoRms
+   - https://dorms.school/apps/3947b982-e500-43b2-83bb-7f663a84cc55?c=d2b3953d-cb81-45a5-98b4-ef14e18b8f95

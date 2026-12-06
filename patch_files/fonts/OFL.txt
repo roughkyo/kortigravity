@@ -1,0 +1,6 @@
+Pretendard Variable Font (v1.3.9)
+Copyright (c) 2021 Kil Hyung-jin (orioncactus/pretendard)
+Licensed under the SIL Open Font License, Version 1.1.
+https://github.com/orioncactus/pretendard/blob/main/LICENSE
+
+This font is free for personal and commercial use, redistribution, and bundling.
