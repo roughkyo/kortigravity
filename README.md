@@ -1,4 +1,4 @@
-# Kortigravity v1.0.1 — Google Antigravity 동적 한글 패치 & `yangphago` 테마
+# Kortigravity v1.0.1 - Google Antigravity 동적 한글 패치 & `yangphago` 테마
 
 Google Antigravity 데스크톱 앱을 위한 **원샷(One-Shot) 동적 한글 패치**입니다.  
 기존 커뮤니티 오픈소스 한글 패치들의 훌륭한 기반 위에, **백그라운드 상주 제거 · 업데이트 내성 강화 · 한영 병기 복원 · `yangphago` 테마**를 목적으로 직접 커스터마이징·재구성한 파생 프로젝트입니다.
