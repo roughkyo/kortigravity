@@ -3071,8 +3071,9 @@
       .ag-w-fill.warn { background: var(--ag-w-bar-warn); }
       .ag-w-fill.low  { background: var(--ag-w-bar-low); }
 
-      /* Language Row — Pixel-aligned to official Settings nav item */
-      .ag-w-lang {
+      /* Language & Theme Rows — Pixel-aligned to official Settings nav item */
+      .ag-w-lang,
+      .ag-w-theme {
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -3081,7 +3082,8 @@
         border-radius: var(--ag-nav-radius);
         transition: background 0.14s ease;
       }
-      .ag-w-lang:hover {
+      .ag-w-lang:hover,
+      .ag-w-theme:hover {
         background: var(--ag-w-hover);
       }
       .ag-w-seg {
@@ -3122,7 +3124,8 @@
         gap: 4px;
       }
       #ag-sidebar-native-widget.ag-collapsed .ag-w-usage,
-      #ag-sidebar-native-widget.ag-collapsed .ag-w-lang { display: none; }
+      #ag-sidebar-native-widget.ag-collapsed .ag-w-lang,
+      #ag-sidebar-native-widget.ag-collapsed .ag-w-theme { display: none; }
       .ag-w-mini {
         display: none;
         flex-direction: column;
@@ -3492,6 +3495,26 @@
       widgetRefs.enBtn.classList.toggle('active', isEn);
     }
 
+    const themeTitle = isKo ? '테마' : 'Theme';
+    if (widgetRefs.themeTitle && widgetRefs.themeTitle.textContent !== themeTitle) {
+      widgetRefs.themeTitle.textContent = themeTitle;
+    }
+    const isYangphago = currentTheme === THEMES.YANGPHAGO;
+    if (widgetRefs.themeYpBtn) {
+      const ypLabel = isKo ? '양파고' : 'YP';
+      if (widgetRefs.themeYpBtn.textContent !== ypLabel) widgetRefs.themeYpBtn.textContent = ypLabel;
+      if (widgetRefs.themeYpBtn.classList.contains('active') !== isYangphago) {
+        widgetRefs.themeYpBtn.classList.toggle('active', isYangphago);
+      }
+    }
+    if (widgetRefs.themeDefBtn) {
+      const defLabel = isKo ? '기본' : 'Default';
+      if (widgetRefs.themeDefBtn.textContent !== defLabel) widgetRefs.themeDefBtn.textContent = defLabel;
+      if (widgetRefs.themeDefBtn.classList.contains('active') !== !isYangphago) {
+        widgetRefs.themeDefBtn.classList.toggle('active', !isYangphago);
+      }
+    }
+
     const miniTxt = isPureKo ? '한' : (isBi ? '한/E' : 'EN');
     const miniTitle = isKo ? '언어 전환 (Ctrl+Shift+L)' : 'Switch Language (Ctrl+Shift+L)';
     if (widgetRefs.miniBtn.textContent !== miniTxt) widgetRefs.miniBtn.textContent = miniTxt;
@@ -3525,6 +3548,7 @@
     // Optically padded 24x24 SVGs (r=8.25, stroke-width=1.75 -> 76% fill, matching Settings gear icon)
     const gaugeSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l3.5-3.5"/><path d="M5.24 17.93a8.25 8.25 0 1 1 13.52 0"/></svg>`;
     const globeSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.25"/><ellipse cx="12" cy="12" rx="3.8" ry="8.25"/><path d="M3.75 12h16.5"/></svg>`;
+    const paletteSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.75a8.25 8.25 0 0 0 0 16.5c1.1 0 1.9-.7 1.9-1.7 0-.45-.18-.85-.45-1.15-.27-.3-.42-.7-.42-1.15 0-.95.75-1.7 1.7-1.7h2a3.5 3.5 0 0 0 3.5-3.5c0-4.05-3.7-7.3-8.23-7.3Z"/><circle cx="8.5" cy="11.5" r="0.8" fill="currentColor"/><circle cx="11.5" cy="8.5" r="0.8" fill="currentColor"/><circle cx="15" cy="9.5" r="0.8" fill="currentColor"/></svg>`;
 
     // Build static DOM skeleton ONCE; all future updates happen strictly in-place (zero flicker!)
     el.innerHTML = `
@@ -3537,6 +3561,16 @@
           <button type="button" class="ag-w-seg-btn" data-ag-lang="korean">한글</button>
           <button type="button" class="ag-w-seg-btn" data-ag-lang="bilingual">병기</button>
           <button type="button" class="ag-w-seg-btn" data-ag-lang="off">EN</button>
+        </div>
+      </div>
+      <div class="ag-w-theme">
+        <div class="ag-w-nav-row">
+          <span class="ag-w-nav-icon">${paletteSvg}</span>
+          <span class="ag-w-nav-text" data-ag-ref="theme-title"></span>
+        </div>
+        <div class="ag-w-seg" role="group" aria-label="Theme">
+          <button type="button" class="ag-w-seg-btn" data-ag-theme="yangphago">양파고</button>
+          <button type="button" class="ag-w-seg-btn" data-ag-theme="default">기본</button>
         </div>
       </div>
       <div class="ag-w-usage">
@@ -3598,6 +3632,9 @@
       koBtn: el.querySelector('[data-ag-lang="korean"]'),
       biBtn: el.querySelector('[data-ag-lang="bilingual"]'),
       enBtn: el.querySelector('[data-ag-lang="off"]'),
+      themeTitle: el.querySelector('[data-ag-ref="theme-title"]'),
+      themeYpBtn: el.querySelector('[data-ag-theme="yangphago"]'),
+      themeDefBtn: el.querySelector('[data-ag-theme="default"]'),
       miniBtn: el.querySelector('[data-ag-action="toggle-lang"]'),
       miniBar: el.querySelector('[data-ag-ref="mini-bar"]'),
       miniFill: el.querySelector('[data-ag-ref="mini-fill"]'),
@@ -3614,6 +3651,17 @@
         const next = langBtn.getAttribute('data-ag-lang');
         if (next && next !== currentMode) {
           window.__antigravity_set_lang_mode(next);
+        }
+        return;
+      }
+
+      const themeBtn = target.closest('[data-ag-theme]');
+      if (themeBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        const nextTheme = themeBtn.getAttribute('data-ag-theme');
+        if (nextTheme && nextTheme !== currentTheme) {
+          window.__kortigravity_set_theme(nextTheme);
         }
         return;
       }
@@ -3789,7 +3837,8 @@
     } catch (_e) {}
     syncFontClass();
     markSidebarProjectRows();
-    showToast(next === THEMES.YANGPHAGO ? '테마: yangphago (프로젝트 강조)' : '테마: 기본 (Default)');
+    renderSidebarWidgetContents(false);
+    showToast(next === THEMES.YANGPHAGO ? '테마: yangphago' : '테마: 기본 (Default)');
   };
 
   // Untranslated UI Scanner (Ctrl+Shift+U or window.__kortigravity_scan_untranslated())

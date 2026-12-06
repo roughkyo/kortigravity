@@ -2,7 +2,7 @@
   "mode": "korean",
   "theme": "yangphago",
   "showUsageWidget": true,
-  "patchVersion": "1.0.0",
+  "patchVersion": "1.0.1",
   "exact": {
     "File": "파일",
     "Edit": "편집",

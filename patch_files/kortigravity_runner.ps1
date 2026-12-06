@@ -22,7 +22,7 @@ $ErrorActionPreference = "Stop"
 try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch {}
 try { [Console]::InputEncoding  = [System.Text.Encoding]::UTF8 } catch {}
 
-$KortigravityVersion = "1.0.0"
+$KortigravityVersion = "1.0.1"
 $ScriptPath  = $MyInvocation.MyCommand.Path
 $PatchDir    = Split-Path -Parent $ScriptPath
 $PatcherJs   = Join-Path $PatchDir "patch_asar.js"
